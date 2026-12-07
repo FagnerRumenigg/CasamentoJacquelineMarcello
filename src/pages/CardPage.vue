@@ -9,6 +9,7 @@ import PageHero from '../components/layout/PageHero.vue';
 import Modal from '../components/ui/Modal.vue';
 import Card from '../components/ui/Card.vue';
 import Button from '../components/ui/Button.vue';
+import { PIX_CONFIG } from '../config/pix';
 import { useEasterEgg } from '../composables/useEasterEgg';
 import { useUniqueCartGiftNames } from '../composables/useUniqueCartGiftNames';
 import { useGiftCart } from '../stores/giftCart';
@@ -345,6 +346,10 @@ async function downloadCard() {
             <textarea :value="payload" readonly rows="4" class="pix-code" />
             <Button @click="copyPix">Copiar código Pix</Button>
             <img :src="qrCodeUrl" class="qr" />
+            <p class="pix-fallback-message">
+              Caso dê algum erro no QR Code ou no código pix, segue a chave pix:
+              <strong>{{ PIX_CONFIG.key }}</strong>
+            </p>
             <p v-if="copyFeedback" class="copy-feedback">{{ copyFeedback }}</p>
           </template>
         </div>
@@ -575,6 +580,18 @@ async function downloadCard() {
   resize: none;
   color: var(--color-text);
   font: inherit;
+}
+
+.pix-fallback-message {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.pix-fallback-message strong {
+  color: var(--color-text);
+  word-break: break-all;
 }
 
 .copy-feedback {

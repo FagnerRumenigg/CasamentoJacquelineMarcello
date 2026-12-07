@@ -2,6 +2,7 @@
 import QRCode from 'qrcode';
 import { computed, ref, watch } from 'vue';
 
+import { PIX_CONFIG } from '../../config/pix';
 import Button from '../ui/Button.vue';
 import { generatePixPayload } from '../../utils/pix';
 
@@ -172,6 +173,11 @@ watch(
               class="qr-image"
             />
 
+            <p v-if="qrCodeUrl" class="pix-fallback-message">
+              Caso dê algum erro no QR Code ou no código pix, segue a chave pix:
+              <strong>{{ PIX_CONFIG.key }}</strong>
+            </p>
+
             <label class="payload-field" for="pixPayload">Código Pix</label>
             <textarea
               id="pixPayload"
@@ -225,6 +231,18 @@ watch(
 .cart-list-pix-qty {
   color: var(--color-primary);
   font-weight: 600;
+}
+
+.pix-fallback-message {
+  margin: var(--space-3) 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.pix-fallback-message strong {
+  color: var(--color-text);
+  word-break: break-all;
 }
 
 .modal__header h2 {
