@@ -670,13 +670,13 @@ export const gifts: Gift[] = [
   },
   {
   id: 'sem-notebook-na-lua-de-mel',
-  name: 'Contribuição para a Jack não levar o notebook na lua de mel',
+  name: 'Contribuição para a Jack levar o notebook na lua de mel',
   description:
   'Chefe, fica aqui a oportunidade. O Marcello apoia esta causa.',
   price: 5000,
   imageUrl:
   'https://plus.unsplash.com/premium_photo-1725867721409-009dd5630f48?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-  dynamicMessage: 'Contribuição para a Jack não levar o notebook na lua de mel',
+  dynamicMessage: 'Contribuição para a Jack levar o notebook na lua de mel',
   },
   {
   id: 'sua-escolha',
