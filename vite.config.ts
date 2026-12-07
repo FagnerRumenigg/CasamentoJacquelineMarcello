@@ -3,7 +3,7 @@ import vue from '@vitejs/plugin-vue';
 
 export default defineConfig({
   plugins: [vue()],
-  base: '/casamento-jacqueline-marcello/',
+  base: '/CasamentoJacquelineMarcello/',
   build: {
     sourcemap: false,
     minify: 'oxc',

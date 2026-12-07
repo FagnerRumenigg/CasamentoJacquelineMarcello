@@ -83,7 +83,7 @@ Para o deploy funcionar de ponta a ponta, confira estes pontos:
 Em `vite.config.ts`, o projeto esta configurado com:
 
 ```ts
-base: '/casamento-jacqueline-marcello/'
+base: '/CasamentoJacquelineMarcello/'
 ```
 
 Esse valor precisa bater exatamente com o nome do repositorio publicado no GitHub.
@@ -91,7 +91,7 @@ Esse valor precisa bater exatamente com o nome do repositorio publicado no GitHu
 Exemplo:
 
 - repositorio: `https://github.com/usuario/casamento-jacqueline-marcello`
-- `base`: `/casamento-jacqueline-marcello/`
+- `base`: `/CasamentoJacquelineMarcello/`
 
 Se o repositorio tiver outro nome, altere o `base`.
 
@@ -139,7 +139,7 @@ No GitHub:
 Depois da publicacao, a URL normalmente fica neste formato:
 
 ```txt
-https://SEU-USUARIO.github.io/casamento-jacqueline-marcello/
+https://SEU-USUARIO.github.io/CasamentoJacquelineMarcello/
 ```
 
 ### 6. Problemas comuns de deploy
