@@ -31,9 +31,13 @@ function crc16(subject: string): string {
 }
 
 function buildAmountField(amount?: number): string {
-  if (amount === undefined) return '';
+  if (amount === undefined || amount <= 0) return '';
 
   return evm('54', Number(amount).toFixed(2));
+}
+
+function buildAdditionalDataField(): string {
+  return evm('62', evm('05', PIX_CONFIG.txid));
 }
 
 export async function generatePixPayload({
@@ -54,7 +58,8 @@ export async function generatePixPayload({
     buildAmountField(amount) +
     evm('58', 'BR') +
     evm('59', PIX_CONFIG.name) +
-    evm('60', PIX_CONFIG.city);
+    evm('60', PIX_CONFIG.city) +
+    buildAdditionalDataField();
 
   return `${payload}${evm('63', crc16(`${payload}6304`))}`;
 }

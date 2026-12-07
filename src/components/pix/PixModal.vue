@@ -25,14 +25,15 @@ const isGenerating = ref(false);
 const errorMessage = ref('');
 const copyFeedback = ref('');
 const customMessage = ref('');
-const editableAmount = ref(props.amount ?? 0);
+const editableAmount = ref<number | undefined>(props.amount);
 
 // Removido: formatter não utilizado
 
 const hasAmount = computed(
   () =>
     typeof editableAmount.value === 'number' &&
-    Number.isFinite(editableAmount.value),
+    Number.isFinite(editableAmount.value) &&
+    editableAmount.value > 0,
 );
 
 const description = computed(() => {
@@ -108,7 +109,7 @@ watch(
   () => [props.open, props.giftName, props.amount],
   ([isOpen, _giftName, amount]) => {
     if (isOpen) {
-      editableAmount.value = typeof amount === 'number' ? amount : 0;
+      editableAmount.value = typeof amount === 'number' && amount > 0 ? amount : undefined;
       void buildPixCode();
     }
   },
